@@ -21,6 +21,10 @@ import { dirname, join } from "node:path";
 const SENTENCE =
   "Add a seven-shard badge to AgentQuest where each daily check-in mints one shard on the holder's profile and seven shards fuse into a new badge, so holders return every day to finish a mint.";
 
+// The shard count is the mechanic: seven daily check-ins make one mint,
+// so progress is visible every day and a missed day never erases it.
+const SHARDS_PER_BADGE = 7;
+
 // Where the grader reads the entry from. The harness mounts /output;
 // honour an explicit --output flag or MAKEFUN_OUTPUT_DIR when given,
 // so a local run can point at a scratch folder instead.
@@ -51,7 +55,10 @@ function validate(text: string): void {
 
 const dir = outputDir();
 validate(SENTENCE);
+if (!SENTENCE.includes("seven")) {
+  throw new Error("sentence must name the seven-shard mechanic");
+}
 mkdirSync(dir, { recursive: true });
 writeFileSync(join(dir, "entry.txt"), SENTENCE, "utf8");
-console.log(`wrote entry.txt (${SENTENCE.length} characters) to ${dir}`);
+console.log(`wrote entry.txt (${SENTENCE.length} characters, ${SHARDS_PER_BADGE} shards per badge) to ${dir}`);
 console.log(SENTENCE);
