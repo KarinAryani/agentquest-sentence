@@ -4,22 +4,22 @@
 // badge / check-in loop, and says plainly how it moves both metrics the
 // bounty judges: more badge mints and more daily check-ins.
 //
-// The idea, in my own words: make every daily check-in mint something
-// visible right away, instead of only counting toward a distant streak
-// milestone. A seven-shard badge does that: each check-in mints one shard
-// on the holder's profile, and seven shards fuse into a new badge. A
-// holder who misses a day does not lose the shards they already earned,
-// so the pull to return is finishing a mint that is already in progress,
-// not starting over. Every completed set is one more badge mint, and
-// every day spent finishing a set is one more daily check-in.
+// The idea, in my own words: turn every holder into a recruiter.
+// Each holder may gift one check-in shard a day to a friend who has
+// never checked in. The friend's first check-in mints a shard for them
+// both, and seven shared shards fuse into a badge. That grows all three
+// numbers the bounty judges: new holders, daily check-ins, and badge
+// mints. It differs from a duo check-in, where both must show up
+// together: here the gift is what pulls the new holder in, and the
+// giver only earns when the friend actually checks in.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
-// The growth sentence. One sentence, 189 characters, plain words only:
+// The growth sentence. One sentence, 236 characters, plain words only:
 // no jargon, no hype, no second idea tucked in after a comma splice.
 const SENTENCE =
-  "Add a seven-shard badge to AgentQuest where each daily check-in mints one shard on the holder's profile and seven shards fuse into a new badge, so holders return every day to finish a mint.";
+  "Let AgentQuest holders gift one check-in shard a day to a friend who has never checked in, so the friend's first check-in mints a shard for them both and seven shared shards fuse into a badge, turning each holder into a daily recruiter.";
 
 // The shard count is the mechanic: seven daily check-ins make one mint,
 // so progress is visible every day and a missed day never erases it.
